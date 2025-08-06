@@ -1,0 +1,39 @@
+<!-- library/templates/library/libro_detail.html -->
+
+{% extends "library/base.html" %}
+
+{% block title %}{{ libro.titolo }} - Dettagli Libro{% endblock %}
+
+{% block content %}
+
+    <!-- Intestazione con titolo e pulsanti di azione per il libro -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>{{ libro.titolo }}</h2>
+        <div>
+            <a href="{% url 'libro-update' pk=libro.pk %}" style="padding: 10px 15px; background-color: #ffc107; color: black; text-decoration: none; border-radius: 5px; margin-right: 10px;">Modifica</a>
+            <a href="{% url 'libro-delete' pk=libro.pk %}" style="padding: 10px 15px; background-color: #dc3545; color: white; text-decoration: none; border-radius: 5px;">Elimina</a>
+        </div>
+    </div>
+
+    <!-- Dettagli del libro -->
+    <p><strong>Pubblicato il:</strong> {{ libro.data_pubblicazione|date:"d F Y" }}</p>
+    
+    <h4>Autori:</h4>
+    <ul>
+        {% for autore in libro.autori.all %}
+            <li>{{ autore.nome }} {{ autore.cognome }}</li>
+        {% endfor %}
+    </ul>
+
+    <h4>Sommario:</h4>
+    <!-- Il filtro 'linebreaks' converte gli "a capo" del testo in tag <p> e <br> HTML -->
+    <div style="background-color: #f8f9fa; border: 1px solid #dee2e6; padding: 15px; border-radius: 5px;">
+        {{ libro.sommario|linebreaks }}
+    </div>
+    
+    <br>
+
+    <!-- Un link per tornare indietro alla lista -->
+    <a href="{% url 'book-list' %}">← Torna all'elenco</a>
+
+{% endblock %}

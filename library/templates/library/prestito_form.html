@@ -1,0 +1,19 @@
+<!-- library/templates/library/prestito_form.html -->
+
+{% extends "library/base.html" %}
+
+{% block title %}Registra un Nuovo Prestito{% endblock %}
+
+{% block content %}
+    <h2>Registra un Nuovo Prestito</h2>
+    <form method="post">
+        <!-- Il nostro scudo di sicurezza! NON DIMENTICARLO MAI! -->
+        {% csrf_token %}
+        
+        <!-- Django renderizzerà i campi del form per noi.
+             as_p li racchiude in tag <p> per una formattazione base. -->
+        {{ form.as_p }}
+        
+        <button type="submit">Salva Prestito</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,60 @@
+<!-- library/templates/library/prestito_list.html -->
+{% extends "library/base.html" %}
+
+{% block title %}Elenco Prestiti - BiblioManager{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>Elenco Prestiti</h2>
+        <a href="{% url 'crea-prestito' %}" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px;">+ Nuovo Prestito</a>
+    </div>
+    
+    <br>
+
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead style="background-color: #f2f2f2;">
+            <tr>
+                <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Libro</th>
+                <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Utente</th>
+                <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Data Prestito</th>
+                <th style="padding: 8px; border: 1px solid #ddd; text-align: left;">Data Restituzione Prevista</th>
+                <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Stato</th>
+                <th style="padding: 8px; border: 1px solid #ddd; text-align: center;">Azioni</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for prestito in elenco_prestiti %}
+                <tr style="border-bottom: 1px solid #ddd;">
+                    <td style="padding: 8px;">
+                        <a href="{% url 'book-detail' pk=prestito.libro.pk %}">{{ prestito.libro.titolo }}</a>
+                    </td>
+                    <td style="padding: 8px;">{{ prestito.utente.username }}</td>
+                    <td style="padding: 8px;">{{ prestito.data_prestito|date:"d/m/Y" }}</td>
+                    <td style="padding: 8px;">{{ prestito.data_restituzione_prevista|date:"d/m/Y" }}</td>
+                    <td style="padding: 8px; text-align: center;">
+                        {% if prestito.data_restituzione_effettiva %}
+                            <span style="color: green;">Restituito</span>
+                        {% else %}
+                            <span style="color: orange;">In Prestito</span>
+                        {% endif %}
+                    </td>
+                    <td style="padding: 8px; text-align: center;">
+                        <!-- Mostra il pulsante "Restituito" solo se il libro è ancora in prestito -->
+                        {% if not prestito.data_restituzione_effettiva %}
+                            <form action="{% url 'registra-restituzione' pk=prestito.pk %}" method="post" style="display: inline;">
+                                {% csrf_token %}
+                                <button type="submit" style="color: #007bff; background: none; border: none; cursor: pointer; text-decoration: underline;">Registra Restituzione</button>
+                            </form>
+                            |
+                        {% endif %}
+                        <a href="{% url 'genera-ricevuta-pdf' pk=prestito.pk %}">PDF</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="6" style="padding: 8px; text-align: center;">Nessun prestito registrato.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "library/base.html" %}
+{% block title %}Dettaglio Prestito{% endblock %}
+{% block content %}
+    <h2>Dettaglio Prestito #{{ prestito.id }}</h2>
+    <p><strong>Libro:</strong> <a href="{% url 'book-detail' pk=prestito.libro.pk %}">{{ prestito.libro.titolo }}</a></p>
+    <p><strong>Utente:</strong> {{ prestito.utente.username }}</p>
+    <p><strong>Data prestito:</strong> {{ prestito.data_prestito|date:"d M Y" }}</p>
+    <p><strong>Data restituzione:</strong> {{ prestito.data_restituzione_prevista|date:"d M Y" }}</p>
+    <hr>
+    <a href="{% url 'genera-ricevuta-pdf' pk=prestito.pk %}" style="padding: 10px 15px; background-color: #6c757d; color: white; text-decoration: none; border-radius: 5px;">
+        Stampa Ricevuta PDF 🖨️
+    </a>
+{% endblock %}

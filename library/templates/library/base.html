@@ -1,0 +1,83 @@
+<!-- library/templates/library/base.html -->
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Questo è un blocco per il titolo. 
+         Ogni pagina potrà definire il suo titolo specifico. -->
+    <title>{% block title %}BiblioManager{% endblock %}</title>
+
+    <!-- Aggiungiamo un po' di stile inline per rendere tutto meno brutto! -->
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; margin: 0; padding: 0; background-color: #f4f4f4; }
+        .container { width: 80%; margin: auto; overflow: hidden; }
+        main { padding: 20px 0; background: #fff; min-height: 70vh; }
+        footer { background: #333; color: #fff; text-align: center; padding: 1rem 0; margin-top: 1rem; }
+        ul { list-style: none; padding: 0; }
+        li.book-item { background: #fff; border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+<style>
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+    }
+    
+    .menu {
+        align-self: flex-start; /* Allinea a sinistra */
+        width: 100%;
+    }
+    
+    h1 {
+        margin: 0;
+        text-align: center;
+    }
+    
+    a {
+        text-decoration: none;
+        color: #007bff;
+        margin-right: 0.5rem;
+    }
+    
+    a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<header>
+    <h1><a href="/">BiblioManager 📚</a></h1>
+    <div class="menu">
+        {% if user.is_authenticated %}
+            <a href="{% url 'book-list' %}">Lista Libri |</a>
+            <a href="{% url 'autore-list' %}">Lista Autori |</a>
+            <a href="{% url 'autore-create' %}">Nuovo Autore |</a>
+            <a href="{% url 'prestito-list' %}">Prestiti |</a>
+            <a href="{% url 'crea-prestito' %}">Nuovo Prestito |</a>
+            <a href="{% url 'logout' %}">Logout ({{ user.username }})</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </div>
+</header>
+    <main class="container">
+        <!-- Questo è il blocco principale del contenuto.
+             Ogni pagina inserirà qui il suo contenuto specifico. -->
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>BiblioManager © 2025 - Il Tuo Gestionale Preferito</p>
+    </footer>
+
+</body>
+</html>

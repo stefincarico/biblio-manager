@@ -1,0 +1,50 @@
+<!-- library/templates/library/book_list.html -->
+
+{% extends "library/base.html" %}
+
+{% block title %}Elenco Libri - BiblioManager{% endblock %}
+
+{% block content %}
+    
+    <!-- Intestazione della pagina con titolo e pulsanti di azione -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Tutti i nostri tesori letterari:</h2>
+        <div>
+            <a href="{% url 'libro-create' %}" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; margin-right: 10px;">+ Aggiungi Libro</a>
+            <a href="{% url 'esporta-libri-csv' %}" style="padding: 10px 15px; background-color: #17a2b8; color: white; text-decoration: none; border-radius: 5px;">Esporta CSV 📄</a>
+        </div>
+    </div>
+
+    <!-- Form di ricerca -->
+    <div style="margin-bottom: 20px;">
+        <form method="get" action="">
+            <input type="text" name="q" placeholder="Cerca per titolo o autore..." value="{{ request.GET.q }}" style="padding: 8px; width: 300px;">
+            <button type="submit" style="padding: 8px 12px;">Cerca 🔍</button>
+        </form>
+    </div>
+
+    <!-- Elenco dei libri -->
+    <ul>
+        {% for libro in elenco_libri %}
+            <li class="book-item">
+                <strong>Titolo:</strong> 
+                <a href="{% url 'book-detail' pk=libro.pk %}">{{ libro.titolo|upper }}</a>
+                <br>
+
+                <strong>Autori:</strong>
+                {% for autore in libro.autori.all %}
+                    {{ autore.nome }} {{ autore.cognome }}{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+                <br>
+
+                <strong>Data di Pubblicazione:</strong> 
+                {{ libro.data_pubblicazione|date:"d F Y" }}
+            </li>
+        {% empty %}
+            <li class="book-item">
+                <p>Nessun libro trovato. Prova a modificare i criteri di ricerca o <a href="{% url 'libro-create' %}">aggiungine uno nuovo</a>.</p>
+            </li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}

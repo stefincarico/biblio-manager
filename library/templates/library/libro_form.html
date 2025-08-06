@@ -1,0 +1,15 @@
+{% extends "library/base.html" %}
+
+{% block title %}
+    {% if object %}Modifica Libro{% else %}Aggiungi Libro{% endif %}
+{% endblock %}
+
+{% block content %}
+    <h2>{% if object %}Modifica: {{ object.titolo }}{% else %}Aggiungi un Nuovo Libro{% endif %}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <p><small>Per selezionare più autori, tieni premuto 'Ctrl' (o 'Cmd' su Mac).</small></p>
+        <button type="submit">Salva</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,16 @@
+<!-- library/templates/library/autore_confirm_delete.html -->
+{% extends "library/base.html" %}
+
+{% block title %}Conferma Eliminazione{% endblock %}
+
+{% block content %}
+    <h2>Sei sicuro?</h2>
+    <p>Stai per eliminare l'autore: <strong>{{ object.nome }} {{ object.cognome }}</strong>.</p>
+    <p>Questa operazione eliminerà anche tutti i libri associati a questo autore, a causa della regola `on_delete=CASCADE`. Sei assolutamente sicuro di voler procedere?</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="background-color: red; color: white;">Sì, elimina</button>
+        <a href="{% url 'book-list' %}" style="margin-left: 10px;">Annulla</a>
+    </form>
+{% endblock %}

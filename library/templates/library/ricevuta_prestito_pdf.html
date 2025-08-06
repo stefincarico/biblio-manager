@@ -1,0 +1,74 @@
+<!-- library/templates/library/ricevuta_prestito_pdf.html -->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Ricevuta Prestito</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        body {
+            font-family: 'Helvetica', sans-serif;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #4a4a4a;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+        }
+        .info-prestito {
+            margin-top: 30px;
+            line-height: 1.8;
+        }
+        .info-prestito strong {
+            display: inline-block;
+            width: 200px; /* Allinea le etichette */
+        }
+        .footer {
+            position: fixed;
+            bottom: -1.5cm;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.8em;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="footer">
+        BiblioManager - La tua biblioteca di fiducia
+    </div>
+
+    <h1>RICEVUTA DI PRESTITO</h1>
+
+    <div class="info-prestito">
+        <p><strong>Numero Prestito:</strong> PREST-{{ prestito.id }}</p>
+        <p><strong>Utente:</strong> {{ prestito.utente.first_name }} {{ prestito.utente.last_name }} ({{ prestito.utente.username }})</p>
+        <p><strong>Email Utente:</strong> {{ prestito.utente.email }}</p>
+    </div>
+    
+    <div class="info-prestito">
+        <p><strong>Libro Prestato:</strong> {{ prestito.libro.titolo }}</p>
+        <p><strong>Autori:</strong>
+            {% for autore in prestito.libro.autori.all %}
+                {{ autore.nome }} {{ autore.cognome }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </p>
+    </div>
+
+    <div class="info-prestito">
+        <p><strong>Data del Prestito:</strong> {{ prestito.data_prestito|date:"d F Y" }}</p>
+        <p><strong>Da restituire entro il:</strong> {{ prestito.data_restituzione_prevista|date:"d F Y" }}</p>
+    </div>
+
+    <p style="margin-top: 50px;">
+        Grazie per aver utilizzato i servizi di BiblioManager. Si prega di restituire il libro entro la data indicata.
+    </p>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!-- library/templates/library/autore_list.html -->
+{% extends "library/base.html" %}
+
+{% block title %}Elenco Autori - BiblioManager{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>Elenco Autori</h2>
+        <a href="{% url 'autore-create' %}" style="padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px;">+ Aggiungi Autore</a>
+    </div>
+    
+    <br>
+
+    <ul>
+        {% for autore in elenco_autori %}
+            <li class="book-item">
+                <strong>{{ autore.nome }} {{ autore.cognome }}</strong>
+                (Nato il: {{ autore.data_di_nascita|date:"d/m/Y"|default:"N/D" }})
+                
+                <div style="float: right;">
+                    <a href="{% url 'autore-update' pk=autore.pk %}" style="color: #007bff;">Modifica</a>
+                    |
+                    <a href="{% url 'autore-delete' pk=autore.pk %}" style="color: red;">Elimina</a>
+                </div>
+            </li>
+        {% empty %}
+            <li class="book-item">Nessun autore trovato.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
